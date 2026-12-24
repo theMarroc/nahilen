@@ -105,8 +105,13 @@ Cada vez que hagas `git push`, Vercel vuelve a publicar solo.
 ### Mantener el proyecto de Supabase despierto
 
 Los proyectos gratuitos de Supabase se pausan después de **7 días sin ninguna
-consulta**. Con visitas normales no pasa, pero si la tienda va a estar quieta un
-tiempo, entrá al panel una vez por semana o dejá configurado un ping automático.
+consulta**, y con la base pausada la tienda no abre. Para que no pase, Vercel
+llama una vez por día a `/api/mantener-activo` (el `crons` de `vercel.json`),
+que solo cuenta las filas de los ajustes. Si se carga la variable `CRON_SECRET`
+en Vercel, la ruta exige ese secreto (Vercel lo manda solo).
+
+Si igual se pausa, se reactiva desde el panel de Supabase con **Resume project**
+y los datos vuelven como estaban.
 
 ---
 
@@ -146,7 +151,7 @@ src/
     (tienda)/        Páginas públicas: portada, tienda, producto, carrito,
                      checkout, pedido, cuenta del cliente
     admin/           Panel de administración (protegido)
-    api/             Webhook de Mercado Pago
+    api/             Webhook de Mercado Pago y el ping diario a Supabase
     auth/callback/   Confirmación de mail de Supabase
   actions/           Server Actions (todo lo que escribe en la base)
     admin/           Acciones del panel
