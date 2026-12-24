@@ -334,10 +334,11 @@ $$;
 
 -- Nadie puede darse permisos de administrador a si mismo desde el navegador:
 -- el cambio de `is_admin` solo pasa desde el SQL Editor o el backend.
+-- Va sin SECURITY DEFINER para que current_user sea quien hace el cambio y no el
+-- dueño de la función.
 create or replace function public.protect_is_admin()
 returns trigger
 language plpgsql
-security definer
 set search_path = public
 as $$
 begin
